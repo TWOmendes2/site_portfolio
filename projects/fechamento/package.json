@@ -1,0 +1,15 @@
+{
+  "name": "fechamento-prototipo-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Protótipo educacional local e sem dependências externas",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0F032D">
+    <meta name="description" content="Protótipo local de trilhas, aulas e avaliações. Os dados ficam neste navegador.">
+    <title>Fechamento · aprendizagem em percurso</title>
+    <link rel="stylesheet" href="/src/styles.css">
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app-view">Pular para o conteúdo</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="#/inicio" aria-label="Fechamento, início">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span class="brand-copy"><strong>fechamento</strong><small>aprender em percurso</small></span>
+        </a>
+        <div class="role-control">
+          <label for="role-select">VISUALIZAR COMO</label>
+          <select id="role-select" aria-label="Selecionar papel de demonstração">
+            <option value="student">Aluno</option>
+            <option value="teacher">Professor</option>
+            <option value="coordinator">Coordenação</option>
+          </select>
+        </div>
+        <nav id="primary-nav" class="primary-nav" aria-label="Menu"></nav>
+        <div class="sidebar-bottom">
+          <span class="local-indicator"><span aria-hidden="true"></span> Somente neste dispositivo</span>
+          <a class="nav-link nav-link-settings" href="#/configuracoes"><span class="nav-index" aria-hidden="true">•••</span> Preferências</a>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-title">
+            <span class="eyebrow" id="topbar-context">ESPAÇO DE APRENDIZAGEM</span>
+            <strong id="topbar-title">Visão geral</strong>
+          </div>
+          <form id="search-form" class="search-form" role="search">
+            <label class="visually-hidden" for="global-search">Buscar trilhas, tópicos ou avaliações</label>
+            <span aria-hidden="true">⌕</span>
+            <input id="global-search" name="q" type="search" placeholder="Buscar trilhas e atividades">
+            <kbd>Enter</kbd>
+          </form>
+          <button class="profile-button" type="button" data-action="open-profile" aria-label="Abrir preferências de perfil">
+            <span class="avatar" id="profile-avatar" aria-hidden="true">F</span>
+            <span class="profile-copy"><strong id="profile-name">Felipe Mendes</strong><small id="profile-role">Aluno</small></span>
+          </button>
+        </header>
+        <main id="app-view" class="content" tabindex="-1" aria-live="polite"></main>
+      </div>
+    </div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div id="modal-root"></div>
+  </body>
+</html>
