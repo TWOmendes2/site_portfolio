@@ -1,0 +1,18 @@
+classDiagram
+direction TB
+class AiDraftJob {
+  +UUID id
+  +String status
+  +String modelVersion
+  +String promptVersion
+}
+class Question {
+  +UUID id
+  +String editorialStatus
+}
+class QuestionVersion {
+  +UUID id
+  +Int version
+}
+AiDraftJob "1" --> "0..*" Question : proposes
+Question "1" --> "1..*" QuestionVersion : versions

@@ -1,0 +1,32 @@
+classDiagram
+direction TB
+class User {
+  +UUID id
+  +String email
+  +String status
+}
+class Organization {
+  +UUID id
+  +String name
+  +String status
+}
+class Membership {
+  +UUID id
+  +UUID organizationId
+  +String role
+  +String status
+}
+class Classroom {
+  +UUID id
+  +UUID organizationId
+  +String name
+}
+class Enrollment {
+  +UUID id
+  +String status
+}
+User "1" --> "0..*" Membership : has
+Organization "1" --> "0..*" Membership : scopes
+Organization "1" --> "0..*" Classroom : owns
+Membership "1" --> "0..*" Enrollment : learner
+Classroom "1" --> "0..*" Enrollment : contains

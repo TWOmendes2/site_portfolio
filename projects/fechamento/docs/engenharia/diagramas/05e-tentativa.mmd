@@ -1,0 +1,25 @@
+classDiagram
+direction TB
+class AssessmentVersion {
+  +UUID id
+  +Int maxAttempts
+}
+class Attempt {
+  +UUID id
+  +String status
+  +DateTime startedAt
+  +DateTime submittedAt
+}
+class Answer {
+  +UUID id
+  +String response
+  +DateTime savedAt
+}
+class AttemptResult {
+  +UUID id
+  +Decimal score
+  +DateTime calculatedAt
+}
+AssessmentVersion "1" --> "0..*" Attempt : starts
+Attempt "1" --> "0..*" Answer : stores
+Attempt "1" --> "0..1" AttemptResult : yields

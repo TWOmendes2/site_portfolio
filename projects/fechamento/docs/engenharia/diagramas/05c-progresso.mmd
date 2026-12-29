@@ -1,0 +1,19 @@
+classDiagram
+direction TB
+class Membership {
+  +UUID id
+  +UUID userId
+  +UUID organizationId
+}
+class Topic {
+  +UUID id
+  +UUID roadmapVersionId
+}
+class Progress {
+  +UUID id
+  +String state
+  +DateTime startedAt
+  +DateTime completedAt
+}
+Membership "1" --> "0..*" Progress : records
+Topic "1" --> "0..*" Progress : tracks

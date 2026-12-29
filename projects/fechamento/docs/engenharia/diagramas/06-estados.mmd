@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> Published : validacao aprovada
+  Published --> Archived : retirar de uso
+  Archived --> [*]
+
+  state Attempt {
+    [*] --> InProgress
+    InProgress --> Submitted : envio idempotente
+    InProgress --> Expired : prazo encerrado
+    Submitted --> [*]
+    Expired --> [*]
+  }

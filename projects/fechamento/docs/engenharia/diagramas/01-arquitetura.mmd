@@ -1,0 +1,9 @@
+flowchart TD
+  Browser["Navegador"] --> Web["Next.js: páginas e componentes"]
+  Web --> Application["Casos de uso"]
+  Application --> Modules["Domínio modular"]
+  Modules --> Ports["Interfaces de repositório e serviços"]
+  Ports --> Database[("PostgreSQL / Supabase")]
+  Ports --> AIAdapter["Adapter de IA"]
+  AIAdapter --> Provider["Provedor externo"]
+  Modules --> Audit["Auditoria e observabilidade"]

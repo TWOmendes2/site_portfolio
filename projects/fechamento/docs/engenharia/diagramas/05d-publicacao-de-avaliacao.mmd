@@ -1,0 +1,25 @@
+classDiagram
+direction TB
+class Assessment {
+  +UUID id
+  +String status
+}
+class AssessmentVersion {
+  +UUID id
+  +Int version
+  +DateTime opensAt
+  +DateTime closesAt
+}
+class AssessmentItem {
+  +UUID id
+  +Int position
+  +Decimal points
+}
+class QuestionVersion {
+  +UUID id
+  +Int version
+  +String difficulty
+}
+Assessment "1" --> "1..*" AssessmentVersion : publishes
+AssessmentVersion "1" --> "1..*" AssessmentItem : snapshots
+AssessmentItem "0..*" --> "1" QuestionVersion : uses

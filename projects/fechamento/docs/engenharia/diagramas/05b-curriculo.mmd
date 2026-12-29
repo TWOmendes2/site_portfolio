@@ -1,0 +1,30 @@
+classDiagram
+direction TB
+class Roadmap {
+  +UUID id
+  +String title
+  +String status
+}
+class RoadmapVersion {
+  +UUID id
+  +Int version
+  +DateTime publishedAt
+}
+class Topic {
+  +UUID id
+  +String slug
+  +Int position
+}
+class TopicDependency {
+  +UUID topicId
+  +UUID prerequisiteId
+}
+class Lesson {
+  +UUID id
+  +String contentType
+  +Int position
+}
+Roadmap "1" --> "1..*" RoadmapVersion : versions
+RoadmapVersion "1" --> "1..*" Topic : contains
+Topic "1" --> "0..*" TopicDependency : requires
+Topic "1" --> "0..*" Lesson : teaches
